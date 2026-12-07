@@ -261,39 +261,57 @@
   .link-pulso:focus-visible::after { animation: none; }
 
   /* ---------- chamada da Super Live (topo) ---------- */
-  /* O banner do topo é a peça mais pesada da página: ocupa a largura toda, tem
-     gradiente próprio e um selo "ao vivo" piscando. Ele vem antes dos links
-     justamente para ser lido primeiro. */
+  /* Cores tiradas da arte da campanha, não da marca InPeace: azul-marinho de
+     fundo, círculo laranja atrás do conteúdo, títulos em laranja e textos em
+     creme. O contraste com o azul do resto da página é o que faz o banner
+     saltar — por isso ele não segue a paleta dos cards. */
   .live {
     position: relative;
     display: block;
     margin-top: 32px;
-    padding: 24px 24px 26px 24px;
+    padding: 26px 22px 28px 22px;
     border-radius: 20px;
     overflow: hidden;
     text-decoration: none;
     text-align: center;
-    background: linear-gradient(135deg, #0B8FC7 0%, #38ACDE 45%, #6FD0F0 100%);
-    box-shadow: 0 18px 44px rgba(11,143,199,0.4);
+    background: #061C34;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
     transition: transform .3s cubic-bezier(.21,.78,.33,1), box-shadow .3s ease;
   }
   .live:hover,
   .live:focus-visible {
     transform: translateY(-5px);
-    box-shadow: 0 26px 56px rgba(11,143,199,0.5);
+    box-shadow: 0 26px 56px rgba(0,0,0,0.55);
     outline: none;
   }
 
-  /* Faixa de luz que varre o banner sozinha, sem depender de hover */
+  /* O círculo laranja da arte: começa abaixo do "super LIVE" e vaza pela base,
+     como no original. Deixar o título sobre o azul é o que mantém o laranja do
+     texto legível. */
+  .live-circulo {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    width: 330px;
+    height: 330px;
+    margin-left: -165px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #8E1F09 0%, #A32C0C 60%, #C64012 100%);
+    pointer-events: none;
+  }
+
+  /* Faixa de luz que varre o banner sozinha, sem depender de hover:
+     no celular não existe hover, e é ali que a página é aberta. */
   .live::before {
     content: "";
     position: absolute;
     top: 0; left: -60%;
     width: 45%; height: 100%;
-    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%);
     transform: skewX(-20deg);
-    animation: varre 4.5s ease-in-out 1.2s infinite;
+    animation: varre 5s ease-in-out 1.4s infinite;
     pointer-events: none;
+    z-index: 2;
   }
   @keyframes varre {
     0%        { left: -60%; }
@@ -302,63 +320,75 @@
 
   .live-conteudo { position: relative; z-index: 1; }
 
-  .live-selo {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 13px 5px 11px;
-    border-radius: 20px;
-    background: rgba(7,26,36,0.42);
-    color: #FFFFFF;
-    font-size: 11px;
+  /* Marca "super LIVE": "super" miúdo em cima, "LIVE" grande embaixo */
+  .live-marca { display: block; }
+
+  .live-super {
+    display: block;
+    font-size: 21px;
+    line-height: 20px;
     font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-  }
-  .live-ponto {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #FF4D52;
-    animation: pisca 1.6s ease-in-out infinite;
-  }
-  @keyframes pisca {
-    0%, 100% { opacity: 1;   box-shadow: 0 0 0 0 rgba(255,77,82,0.7); }
-    60%      { opacity: .55; box-shadow: 0 0 0 7px rgba(255,77,82,0); }
-  }
-
-  .live-titulo {
-    display: block;
-    margin-top: 12px;
-    font-size: 30px;
-    line-height: 36px;
-    font-weight: 800;
     letter-spacing: -0.6px;
-    color: #FFFFFF;
-    text-shadow: 0 2px 12px rgba(7,26,36,0.3);
+    color: #FD6114;
   }
 
-  .live-frase {
+  /* O ::before repete a palavra só como contorno, deslocado — é o efeito de
+     camada da arte original. */
+  .live-live {
+    position: relative;
+    display: inline-block;
+    font-size: 46px;
+    line-height: 46px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #FD6114;
+  }
+  .live-live::before {
+    content: attr(data-texto);
+    position: absolute;
+    top: -5px;
+    left: 6px;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(253,97,20,0.5);
+    pointer-events: none;
+  }
+
+  .live-chamada {
     display: block;
-    margin: 7px auto 0 auto;
-    max-width: 290px;
+    margin: 16px auto 0 auto;
+    padding: 11px 16px;
+    max-width: 330px;
+    border: 1px solid rgba(239,208,159,0.5);
+    border-radius: 14px;
     font-size: 14px;
-    line-height: 21px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.92);
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #EFD09F;
+  }
+
+  .live-quem {
+    display: block;
+    margin: 13px auto 0 auto;
+    max-width: 300px;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 700;
+    color: #FEC59F;
   }
 
   .live-botao {
     display: inline-block;
-    margin-top: 17px;
-    padding: 12px 28px;
+    margin-top: 18px;
+    padding: 12px 30px;
     border-radius: 28px;
-    background: #FFFFFF;
-    color: #0B8FC7;
+    background: #FFF3E2;
+    color: #B8390F;
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.2px;
-    box-shadow: 0 8px 20px rgba(7,26,36,0.22);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     transition: transform .25s cubic-bezier(.34,1.56,.64,1);
   }
   .live:hover .live-botao { transform: scale(1.06); }
@@ -488,10 +518,14 @@
   <!-- ============ CHAMADA DA SUPER LIVE ============ -->
   <a class="live sobe" style="animation-delay:.12s"
      href="https://inpeaceapp.com/super-live/" target="_blank" rel="noopener">
+    <span class="live-circulo"></span>
     <span class="live-conteudo">
-      <span class="live-selo"><span class="live-ponto"></span>Ao vivo</span>
-      <span class="live-titulo">Super Live</span>
-      <span class="live-frase">Participe ao vivo com a InPeace</span>
+      <span class="live-marca">
+        <span class="live-super">super</span>
+        <span class="live-live" data-texto="LIVE">LIVE</span>
+      </span>
+      <span class="live-chamada">Como fazer o planejamento anual da igreja</span>
+      <span class="live-quem">Com Rodrigo Motta, da ChurchCOM, &amp; Pr. Filipe Coelho</span>
       <span class="live-botao">Quero participar</span>
     </span>
   </a>
