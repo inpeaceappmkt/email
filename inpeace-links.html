@@ -368,6 +368,29 @@
     color: #EFD09F;
   }
 
+  /* Data e hora: a informação que decide se a pessoa aparece. Vem logo abaixo
+     da chamada, em branco e maior que os créditos. */
+  .live-data {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: rgba(6,28,52,0.5);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+  }
+  .live-data svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex: 0 0 15px;
+  }
+
   .live-quem {
     display: block;
     margin: 13px auto 0 auto;
@@ -525,6 +548,12 @@
         <span class="live-live" data-texto="LIVE">LIVE</span>
       </span>
       <span class="live-chamada">Como fazer o planejamento anual da igreja</span>
+      <span class="live-data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FEC59F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18" /><path d="M8 3v4" /><path d="M16 3v4" />
+        </svg>
+        14 de dezembro &middot; 19h
+      </span>
       <span class="live-quem">Com Rodrigo Motta, da ChurchCOM, &amp; Pr. Filipe Coelho</span>
       <span class="live-botao">Quero participar</span>
     </span>
