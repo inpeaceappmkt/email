@@ -242,8 +242,9 @@
   }
   .link-destaque:hover .link-seta { color: var(--azul-forte); }
 
-  /* Pulso no ::after para não disputar a propriedade animation com a entrada (.sobe).
-     Só a Blue Friday leva o anel: dois pulsando ao mesmo tempo se anulam. */
+  /* Anel pulsante para o link que precisar de urgência. Vai no ::after para não
+     disputar a propriedade animation com a entrada (.sobe). Um por vez: dois
+     anéis pulsando ao mesmo tempo se anulam. */
   .link-pulso::after {
     content: "";
     position: absolute;
@@ -258,6 +259,109 @@
   }
   .link-pulso:hover::after,
   .link-pulso:focus-visible::after { animation: none; }
+
+  /* ---------- chamada da Super Live (topo) ---------- */
+  /* O banner do topo é a peça mais pesada da página: ocupa a largura toda, tem
+     gradiente próprio e um selo "ao vivo" piscando. Ele vem antes dos links
+     justamente para ser lido primeiro. */
+  .live {
+    position: relative;
+    display: block;
+    margin-top: 32px;
+    padding: 24px 24px 26px 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(135deg, #0B8FC7 0%, #38ACDE 45%, #6FD0F0 100%);
+    box-shadow: 0 18px 44px rgba(11,143,199,0.4);
+    transition: transform .3s cubic-bezier(.21,.78,.33,1), box-shadow .3s ease;
+  }
+  .live:hover,
+  .live:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 56px rgba(11,143,199,0.5);
+    outline: none;
+  }
+
+  /* Faixa de luz que varre o banner sozinha, sem depender de hover */
+  .live::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 45%; height: 100%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: varre 4.5s ease-in-out 1.2s infinite;
+    pointer-events: none;
+  }
+  @keyframes varre {
+    0%        { left: -60%; }
+    55%, 100% { left: 150%; }
+  }
+
+  .live-conteudo { position: relative; z-index: 1; }
+
+  .live-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px 5px 11px;
+    border-radius: 20px;
+    background: rgba(7,26,36,0.42);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+  }
+  .live-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF4D52;
+    animation: pisca 1.6s ease-in-out infinite;
+  }
+  @keyframes pisca {
+    0%, 100% { opacity: 1;   box-shadow: 0 0 0 0 rgba(255,77,82,0.7); }
+    60%      { opacity: .55; box-shadow: 0 0 0 7px rgba(255,77,82,0); }
+  }
+
+  .live-titulo {
+    display: block;
+    margin-top: 12px;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 12px rgba(7,26,36,0.3);
+  }
+
+  .live-frase {
+    display: block;
+    margin: 7px auto 0 auto;
+    max-width: 290px;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .live-botao {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 12px 28px;
+    border-radius: 28px;
+    background: #FFFFFF;
+    color: #0B8FC7;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    box-shadow: 0 8px 20px rgba(7,26,36,0.22);
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .live:hover .live-botao { transform: scale(1.06); }
 
   /* ---------- banner Startpray ---------- */
   .banner {
@@ -381,24 +485,19 @@
     </p>
   </header>
 
+  <!-- ============ CHAMADA DA SUPER LIVE ============ -->
+  <a class="live sobe" style="animation-delay:.12s"
+     href="https://inpeaceapp.com/super-live/" target="_blank" rel="noopener">
+    <span class="live-conteudo">
+      <span class="live-selo"><span class="live-ponto"></span>Ao vivo</span>
+      <span class="live-titulo">Super Live</span>
+      <span class="live-frase">Participe ao vivo com a InPeace</span>
+      <span class="live-botao">Quero participar</span>
+    </span>
+  </a>
+
   <!-- ============ LINKS ============ -->
   <nav class="links">
-
-    <a class="link link-destaque link-pulso sobe" style="animation-delay:.18s"
-       href="https://inpeaceapp.com/inpeace/blue-friday/" target="_blank" rel="noopener">
-      <span class="link-icone">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3c3 3.5 5 6.2 5 9a5 5 0 0 1-10 0c0-1.3.4-2.5 1.2-3.7.6 1 1.3 1.6 2 1.9C9.8 8 10.6 5.6 12 3z" />
-        </svg>
-      </span>
-      <span class="link-texto">
-        <span class="link-titulo">Blue Friday InPeace</span>
-        <span class="link-apoio">As condições especiais começaram</span>
-      </span>
-      <svg class="link-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
-      </svg>
-    </a>
 
     <a class="link link-destaque sobe" style="animation-delay:.3s"
        href="https://inpeaceapp.com/financeiro" target="_blank" rel="noopener">
