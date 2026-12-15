@@ -260,161 +260,108 @@
   .link-pulso:hover::after,
   .link-pulso:focus-visible::after { animation: none; }
 
-  /* ---------- chamada da Super Live (topo) ---------- */
-  /* Cores tiradas da arte da campanha, não da marca InPeace: azul-marinho de
-     fundo, círculo laranja atrás do conteúdo, títulos em laranja e textos em
-     creme. O contraste com o azul do resto da página é o que faz o banner
-     saltar — por isso ele não segue a paleta dos cards. */
-  .live {
+  /* ---------- chamada do diagnóstico (topo) ---------- */
+  /* Peça mais pesada da página, acima dos links. Fundo em gradiente claro da
+     marca, ao contrário dos cards escuros — a inversão é o que puxa o olho.
+     Os anéis que se expandem sozinhos são a ideia de diagnóstico: algo sendo
+     examinado. Eles não dependem de hover, que no celular não existe. */
+  .diag {
     position: relative;
     display: block;
     margin-top: 32px;
-    padding: 26px 22px 28px 22px;
+    padding: 28px 22px 30px 22px;
     border-radius: 20px;
     overflow: hidden;
     text-decoration: none;
     text-align: center;
-    background: #061C34;
-    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+    background: linear-gradient(135deg, #0B8FC7 0%, #38ACDE 48%, #6FD0F0 100%);
+    box-shadow: 0 18px 44px rgba(11,143,199,0.42);
     transition: transform .3s cubic-bezier(.21,.78,.33,1), box-shadow .3s ease;
   }
-  .live:hover,
-  .live:focus-visible {
+  .diag:hover,
+  .diag:focus-visible {
     transform: translateY(-5px);
-    box-shadow: 0 26px 56px rgba(0,0,0,0.55);
+    box-shadow: 0 26px 56px rgba(11,143,199,0.52);
     outline: none;
   }
 
-  /* O círculo laranja da arte: começa abaixo do "super LIVE" e vaza pela base,
-     como no original. Deixar o título sobre o azul é o que mantém o laranja do
-     texto legível. */
-  .live-circulo {
+  .diag-ondas {
     position: absolute;
-    top: 96px;
+    top: 50%;
     left: 50%;
-    width: 330px;
-    height: 330px;
-    margin-left: -165px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .diag-onda {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+    border: 1.5px solid rgba(255,255,255,0.5);
     border-radius: 50%;
-    background: radial-gradient(circle, #8E1F09 0%, #A32C0C 60%, #C64012 100%);
-    pointer-events: none;
+    opacity: 0;
+    animation: onda 4.2s ease-out infinite;
+  }
+  .diag-onda:nth-child(2) { animation-delay: 1.4s; }
+  .diag-onda:nth-child(3) { animation-delay: 2.8s; }
+  @keyframes onda {
+    0%   { transform: scale(0.35); opacity: 0; }
+    18%  { opacity: .55; }
+    100% { transform: scale(2.6);  opacity: 0; }
   }
 
-  /* Faixa de luz que varre o banner sozinha, sem depender de hover:
-     no celular não existe hover, e é ali que a página é aberta. */
-  .live::before {
-    content: "";
-    position: absolute;
-    top: 0; left: -60%;
-    width: 45%; height: 100%;
-    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%);
-    transform: skewX(-20deg);
-    animation: varre 5s ease-in-out 1.4s infinite;
-    pointer-events: none;
-    z-index: 2;
-  }
-  @keyframes varre {
-    0%        { left: -60%; }
-    55%, 100% { left: 150%; }
-  }
+  .diag-conteudo { position: relative; z-index: 1; }
 
-  .live-conteudo { position: relative; z-index: 1; }
-
-  /* Marca "super LIVE": "super" miúdo em cima, "LIVE" grande embaixo */
-  .live-marca { display: block; }
-
-  .live-super {
-    display: block;
-    font-size: 21px;
-    line-height: 20px;
-    font-weight: 700;
-    letter-spacing: -0.6px;
-    color: #FD6114;
-  }
-
-  /* O ::before repete a palavra só como contorno, deslocado — é o efeito de
-     camada da arte original. */
-  .live-live {
-    position: relative;
+  .diag-selo {
     display: inline-block;
-    font-size: 46px;
-    line-height: 46px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #FD6114;
-  }
-  .live-live::before {
-    content: attr(data-texto);
-    position: absolute;
-    top: -5px;
-    left: 6px;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(253,97,20,0.5);
-    pointer-events: none;
-  }
-
-  .live-chamada {
-    display: block;
-    margin: 16px auto 0 auto;
-    padding: 11px 16px;
-    max-width: 330px;
-    border: 1px solid rgba(239,208,159,0.5);
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    color: #EFD09F;
-  }
-
-  /* Data e hora: a informação que decide se a pessoa aparece. Vem logo abaixo
-     da chamada, em branco e maior que os créditos. */
-  .live-data {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 7px 16px;
+    padding: 6px 15px;
     border-radius: 20px;
-    background: rgba(6,28,52,0.5);
-    font-size: 14px;
-    line-height: 18px;
-    font-weight: 800;
-    letter-spacing: 0.2px;
+    background: rgba(7,26,36,0.4);
     color: #FFFFFF;
-  }
-  .live-data svg {
-    width: 15px;
-    height: 15px;
-    display: block;
-    flex: 0 0 15px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
   }
 
-  .live-quem {
+  .diag-titulo {
     display: block;
-    margin: 13px auto 0 auto;
+    margin-top: 14px;
+    font-size: 29px;
+    line-height: 35px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(7,26,36,0.28);
+  }
+
+  .diag-frase {
+    display: block;
+    margin: 9px auto 0 auto;
     max-width: 300px;
-    font-size: 13px;
-    line-height: 19px;
-    font-weight: 700;
-    color: #FEC59F;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.93);
   }
 
-  .live-botao {
+  .diag-botao {
     display: inline-block;
-    margin-top: 18px;
-    padding: 12px 30px;
+    margin-top: 19px;
+    padding: 13px 30px;
     border-radius: 28px;
-    background: #FFF3E2;
-    color: #B8390F;
+    background: #FFFFFF;
+    color: #0B8FC7;
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.2px;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    box-shadow: 0 10px 24px rgba(7,26,36,0.25);
     transition: transform .25s cubic-bezier(.34,1.56,.64,1);
   }
-  .live:hover .live-botao { transform: scale(1.06); }
+  .diag:hover .diag-botao { transform: scale(1.06); }
 
   /* ---------- banner Startpray ---------- */
   .banner {
@@ -538,24 +485,19 @@
     </p>
   </header>
 
-  <!-- ============ CHAMADA DA SUPER LIVE ============ -->
-  <a class="live sobe" style="animation-delay:.12s"
-     href="https://inpeaceapp.com/super-live/" target="_blank" rel="noopener">
-    <span class="live-circulo"></span>
-    <span class="live-conteudo">
-      <span class="live-marca">
-        <span class="live-super">super</span>
-        <span class="live-live" data-texto="LIVE">LIVE</span>
-      </span>
-      <span class="live-chamada">Como fazer o planejamento anual da igreja</span>
-      <span class="live-data">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FEC59F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18" /><path d="M8 3v4" /><path d="M16 3v4" />
-        </svg>
-        14 de dezembro &middot; 19h
-      </span>
-      <span class="live-quem">Com Rodrigo Motta, da ChurchCOM, &amp; Pr. Filipe Coelho</span>
-      <span class="live-botao">Quero participar</span>
+  <!-- ============ CHAMADA DO DIAGNOSTICO ============ -->
+  <a class="diag sobe" style="animation-delay:.12s"
+     href="https://inpeaceapp.com/diagnostico/" target="_blank" rel="noopener">
+    <span class="diag-ondas">
+      <span class="diag-onda"></span>
+      <span class="diag-onda"></span>
+      <span class="diag-onda"></span>
+    </span>
+    <span class="diag-conteudo">
+      <span class="diag-selo">Gratuito</span>
+      <span class="diag-titulo">Diagn&oacute;stico da sua igreja</span>
+      <span class="diag-frase">Entenda como a sua igreja est&aacute; hoje e para onde pode ir</span>
+      <span class="diag-botao">Quero meu diagn&oacute;stico</span>
     </span>
   </a>
 
